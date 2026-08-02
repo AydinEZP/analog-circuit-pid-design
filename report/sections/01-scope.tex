@@ -1,0 +1,22 @@
+\section{Project scope and evidence}
+
+The available project centers on an analog PID signal-processing circuit. Its clean public source is a single LTspice schematic with four op-amp stages. A separate hardware export shows an LM324N realization and PCB layout. The source set does not contain a controlled plant, sensor model, actuator model, tuning specification, or laboratory measurement record.
+
+\begin{table}[H]
+  \centering
+  \caption{Evidence used in this report.}
+  \label{tab:evidence}
+  \begin{tabularx}{\linewidth}{@{}lYY@{}}
+    \toprule
+    \tablehead{Artifact} & \tablehead{What it supports} & \tablehead{Publication treatment} \\
+    \midrule
+    LTspice schematic & Topology, values, labels, stimulus, transient setup & Distributed byte-for-byte \\
+    Saved waveform export & Historical signal traces over \(250\,\mathrm{ms}\) & Reviewed but excluded because it displays a local path \\
+    Altium schematic print & LM324N channel mapping and passive network & Reviewed but excluded because its title block contains private metadata \\
+    PCB print & Routed through-hole layout & Distributed as a safe page rendering \\
+    Native Altium files & Editable schematic/board sources & Excluded because embedded metadata cannot be safely redacted with available tools \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The two earlier Electronics II report families reviewed during selection address transistor amplifiers rather than this PID circuit. Their equations, simulations, and results are not merged into the present report.

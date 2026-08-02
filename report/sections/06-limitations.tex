@@ -1,0 +1,16 @@
+\section{Limitations and missing information}
+
+The following information is absent and must not be inferred:
+
+\begin{itemize}
+  \item the controlled plant and complete closed-loop topology;
+  \item the design or tuning method and target values for $K_P$, $K_I$, and $K_D$;
+  \item rise time, settling time, overshoot, steady-state error, stability margins, bandwidth, and noise sensitivity;
+  \item an LM324N simulation model and a documented comparison with the universal op-amp stages;
+  \item the unresolved hardware feedback-resistor value;
+  \item successful LTspice execution under a recorded version and configuration;
+  \item native Altium compile, ERC, DRC, BOM, Gerbers, drill data, and fabrication or assembly evidence;
+  \item oscilloscope traces, calibration records, and bench-test results.
+\end{itemize}
+
+The PCB rendering should therefore be read as historical design evidence, not proof of manufacturability or hardware performance. A future reproducibility pass should first recover a privacy-safe Altium project, resolve the missing resistor value, define the plant and controller objectives, and add automated simulation measurements.

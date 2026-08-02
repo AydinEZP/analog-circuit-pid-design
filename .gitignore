@@ -1,0 +1,59 @@
+# LTspice generated output
+*.raw
+*.op.raw
+*.log
+*.net
+*.fft
+
+# Altium generated output and history
+History/
+Project\ Logs*/
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+
+# LaTeX build output
+report/build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fls
+*.fdb_latexmk
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# IDE and operating-system metadata
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Internal publication work
+internal-review/
+audit-only/
+staged-project/
+publication-draft/

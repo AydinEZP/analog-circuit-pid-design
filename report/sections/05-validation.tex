@@ -1,0 +1,15 @@
+\section{Validation status}
+
+\subsection{Source integrity and static checks}
+
+The distributed LTspice schematic is byte-identical to the canonical SHA-256-verified staged copy. Static review confirmed all component values listed in \Cref{tab:components}, the branch labels, the supply sources, the pulse input, and the transient directive. The PCB-layout rendering was visually checked for readability and for absence of the private title-block information present on the separate schematic page.
+
+\subsection{Execution status}
+
+LTspice XVII was available locally. A disposable batch invocation did not produce a log or raw file and remained active beyond a \(120\,\mathrm{s}\) bound. The exact process was stopped, and no retry was used to manufacture a result. The execution status is therefore \emph{not reproduced}; it is not a passing simulation and is not interpreted as a circuit failure.
+
+Altium Designer validation was unavailable. No native schematic compile, PCB rule check, netlist comparison, or output generation was performed.
+
+\subsection{Publication validation}
+
+The public candidate is limited to source-grounded text, the clean LTspice file, and the safe PCB rendering. Original reports, raw outputs, archives, machine-specific paths, private identifiers, and native binaries with embedded metadata are excluded. The final report is compiled in an isolated directory and visually inspected before publication.

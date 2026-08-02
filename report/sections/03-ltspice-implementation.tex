@@ -1,0 +1,37 @@
+\section{LTspice implementation}
+
+\subsection{Component map}
+
+\begin{table}[H]
+  \centering
+  \caption{Nominal values read directly from the LTspice schematic.}
+  \label{tab:components}
+  \begin{tabularx}{\linewidth}{@{}lYY@{}}
+    \toprule
+    \tablehead{Stage} & \tablehead{Input network} & \tablehead{Feedback or summing network} \\
+    \midrule
+    Proportional & $R_1=10\,\mathrm{k\Omega}$ & $R_2=20\,\mathrm{k\Omega}$ \\
+    Practical integral & $R_3=100\,\mathrm{k\Omega}$ & $R_4=10\,\mathrm{M\Omega}$ in parallel with $C_1=1\,\mathrm{\mu F}$ \\
+    Band-limited derivative & $C_3=100\,\mathrm{nF}$ in series with $R_5=1\,\mathrm{k\Omega}$ & $R_6=100\,\mathrm{k\Omega}$ in parallel with $C_2=100\,\mathrm{pF}$ \\
+    Summer & $R_7=R_8=R_9=10\,\mathrm{k\Omega}$ & $R_{10}=10\,\mathrm{k\Omega}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The four active stages use LTspice's \texttt{UniversalOpamp2} symbol and nominal positive and negative \(15\,\mathrm{V}\) supplies. No slew-rate, saturation, input-bias, noise, or LM324N macro-model parameter is stated in the project documentation.
+
+\subsection{Transient stimulus}
+
+The error source is encoded as
+\begin{quote}
+\texttt{PULSE(-0.5 0.5 10m 5m 5m 35m 80m)}
+\end{quote}
+and the transient directive is
+\begin{quote}
+\texttt{.tran 0 250m 0 10u startup}.
+\end{quote}
+The saved historical plot contains the error, proportional, integral, derivative, and summed-output traces. It visibly records finite-slope transitions and branch-specific responses, but it has no automated measurements. This report therefore treats it as qualitative evidence and does not derive controller-quality metrics from plot geometry.
+
+\subsection{What the schematic does not establish}
+
+The file is a controller block driven by a prescribed error waveform. It does not connect the output to a plant and does not close a feedback loop. Consequently, it cannot by itself establish stability, tracking, disturbance rejection, or transient response of a controlled physical system.

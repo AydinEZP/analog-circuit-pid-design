@@ -1,0 +1,46 @@
+\section{PID architecture}
+
+Let the LTspice error input be $V_e(s)$. The schematic generates three branch signals and feeds them to an equal-weight inverting summer.
+
+\subsection{Proportional branch}
+
+The proportional stage is an inverting amplifier with $R_{P,\mathrm{in}}=10\,\mathrm{k\Omega}$ and $R_{P,f}=20\,\mathrm{k\Omega}$. Its source-grounded transfer function is
+\begin{equation}
+  G_P(s)=\frac{V_{P,\mathrm{raw}}(s)}{V_e(s)}
+  =-\frac{R_{P,f}}{R_{P,\mathrm{in}}}=-2.
+  \label{eq:proportional}
+\end{equation}
+
+\subsection{Practical integral branch}
+
+The integral path uses $R_{I,\mathrm{in}}=100\,\mathrm{k\Omega}$ and a feedback network $R_{I,f}=10\,\mathrm{M\Omega}$ in parallel with $C_I=1\,\mathrm{\mu F}$. Therefore,
+\begin{equation}
+  G_I(s)=-\frac{R_{I,f}}
+  {R_{I,\mathrm{in}}\left(1+sR_{I,f}C_I\right)}.
+  \label{eq:integral}
+\end{equation}
+The resistor limits the DC gain to $-100$ instead of allowing an ideal integrator to accumulate without bound. The corresponding feedback pole is
+\begin{equation}
+  f_{I,p}=\frac{1}{2\pi R_{I,f}C_I}\approx 0.0159\,\mathrm{Hz}.
+\end{equation}
+
+\subsection{Band-limited derivative branch}
+
+The derivative input is a series network containing $C_{D,\mathrm{in}}=100\,\mathrm{nF}$ and $R_{D,\mathrm{in}}=1\,\mathrm{k\Omega}$. The feedback path is $R_{D,f}=100\,\mathrm{k\Omega}$ in parallel with $C_{D,f}=100\,\mathrm{pF}$. Static circuit reduction gives
+\begin{equation}
+  G_D(s)=-\frac{R_{D,f}C_{D,\mathrm{in}}s}
+  {\left(1+sR_{D,\mathrm{in}}C_{D,\mathrm{in}}\right)
+   \left(1+sR_{D,f}C_{D,f}\right)}.
+  \label{eq:derivative}
+\end{equation}
+The two time constants limit high-frequency gain; the source does not define a noise model or tuning target.
+
+\subsection{Summing stage}
+
+Each branch reaches the final inverting summer through a \(10\,\mathrm{k\Omega}\) resistor, and the summer feedback resistor is also \(10\,\mathrm{k\Omega}\). Thus,
+\begin{equation}
+  V_{\mathrm{out}}(s)=-\left[V_{P,\mathrm{raw}}(s)
+  +V_{I,\mathrm{raw}}(s)+V_{D,\mathrm{raw}}(s)\right].
+  \label{eq:sum}
+\end{equation}
+Because each branch itself is inverting, the two inversions produce the expected positive combination relative to the error input, subject to op-amp limits not represented by an ideal controller equation.

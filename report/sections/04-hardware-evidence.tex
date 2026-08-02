@@ -1,0 +1,13 @@
+\section{LM324N hardware evidence}
+
+The hardware export maps the four functions to the four amplifier sections of an LM324N. It also shows separate positive and negative supply connectors, input and output connectors, local \(100\,\mathrm{nF}\) decoupling, and \(10\,\mathrm{\mu F}\) bulk capacitors. Most passive values correspond to the LTspice design, but one feedback resistor is printed as an unresolved asterisk. No value is inferred for that component.
+
+\begin{reportfigure}[0.72\linewidth]
+  {figures/pcb-layout.png}
+  {Historical PCB-layout rendering for the analog PID controller. The image documents routing and component placement only; it is not a DRC, fabrication, or assembly result.}
+  {fig:pcb-layout}
+\end{reportfigure}
+
+\Cref{fig:pcb-layout} shows a compact through-hole board centered on the LM324N package, with edge connectors and discrete resistors and capacitors. The available evidence does not include layer-stack settings, board dimensions, design-rule results, netlist comparison, manufacturing files, or a populated-board photograph.
+
+The native Altium schematic and PCB files are not part of the public package because their binaries contain machine-specific metadata that cannot be safely removed with the available tools. This exclusion prevents native EDA validation and is treated as a reproducibility limit, not as evidence that the layout is invalid.

@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{metadata}
+\input{template/preamble}
+
+\hypersetup{
+  pdftitle={\ProjectTitle},
+  pdfauthor={\ProjectAuthor},
+  pdfsubject={\ProjectCourse},
+  pdfkeywords={analog PID, operational amplifier, LTspice, LM324N, PCB}
+}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[PaletteBlue] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
+    \fill[PalettePink] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.38cm]current page.north east);
+    \fill[PaletteYellow] ([xshift=22mm,yshift=20mm]current page.south west) rectangle ([xshift=25mm,yshift=52mm]current page.south west);
+    \fill[PalettePink] ([xshift=0mm,yshift=7mm]current page.south west) rectangle ([xshift=.25\paperwidth,yshift=10mm]current page.south west);
+    \fill[PaletteYellow] ([xshift=.25\paperwidth,yshift=7mm]current page.south west) rectangle ([xshift=.50\paperwidth,yshift=10mm]current page.south west);
+    \fill[PaletteBlue] ([xshift=.50\paperwidth,yshift=7mm]current page.south west) rectangle ([xshift=.75\paperwidth,yshift=10mm]current page.south west);
+    \fill[PalettePeach] ([xshift=.75\paperwidth,yshift=7mm]current page.south west) rectangle ([xshift=\paperwidth,yshift=10mm]current page.south west);
+  \end{tikzpicture}
+
+  \vspace*{0.3cm}
+  {\color{Ink}\Large\bfseries \ProjectCourse\par}
+
+  \vspace{3.7cm}
+  {\color{Navy}\fontsize{25}{31}\selectfont\bfseries \ProjectTitle\par}
+  \vspace{0.7cm}
+  {\color{Teal}\large \ProjectSubtitle\par}
+  \vspace{0.45cm}
+  {\color{Gold}\rule{0.28\textwidth}{2.2pt}\par}
+
+  \vfill
+  \begin{tcolorbox}[colback=PalettePeach,colframe=PalettePink!55!black,
+    boxrule=0.7pt,arc=1.5mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{Navy}}l@{\hspace{1.1cm}}>{\raggedright\arraybackslash}X@{}}
+    Course & \ProjectCourse \\
+    Author & \ProjectAuthor \\
+    Design tools & \ProjectTool \\
+    Document date & \ProjectDocumentDate \\
+    Review status & \DraftStatus \\
+  \end{tabularx}
+  \end{tcolorbox}
+
+  \vspace{0.6cm}
+  {\small\color{Muted}Source-grounded English report. Simulation execution and
+  native Altium validation remain unresolved and are reported explicitly.\par}
+\end{titlepage}
+
+\clearpage
+\pagenumbering{roman}
+\begin{abstract}
+  \input{sections/00-abstract}
+\end{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/01-scope}
+\input{sections/02-pid-architecture}
+\input{sections/03-ltspice-implementation}
+\input{sections/04-hardware-evidence}
+\input{sections/05-validation}
+\input{sections/06-limitations}
+\input{sections/07-conclusion}
+
+\end{document}
